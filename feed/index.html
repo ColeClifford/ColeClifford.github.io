@@ -3,64 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Feed — Cole Clifford</title>
-  <meta name="description" content="Articles, posts, and updates from Cole Clifford.">
+  <title>Feed · Cole Clifford</title>
+  <meta name="description" content="Press, talks, podcasts and posts from Cole Clifford, stuck to a lab notebook page.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-  <script>
-    (function() {
-      var saved = localStorage.getItem('theme');
-      if (saved) document.documentElement.setAttribute('data-theme', saved);
-      else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Permanent+Marker&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/notebook.css">
 </head>
 <body>
+  <div class="sheet feedpage">
+    <header class="titleblock">
+      <div class="tb-cell tb-cell--wide"><span class="tb-label">Project</span><span class="tb-value">me (v10, still training)</span></div>
+      <div class="tb-cell"><span class="tb-label">Engineer</span><span class="tb-value">C. Clifford</span></div>
+      <div class="tb-cell"><span class="tb-label">Date</span><span class="tb-value" id="tb-date">27 Oct 2026</span></div>
+      <div class="tb-cell"><span class="tb-label">Sheet</span><span class="tb-value">appendix</span></div>
+    </header>
 
-  <!-- Nav -->
-  <nav class="nav">
-    <div class="container nav__inner">
-      <a href="/" class="nav__logo" aria-label="Home">
-        <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--accent)"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="var(--tag-active-text)" font-family="Sora, sans-serif" font-weight="700" font-size="28">CC</text></svg>
-      </a>
-      <button class="nav__hamburger" aria-label="Toggle navigation">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
-      <ul class="nav__links">
-        <li><a href="/">Home</a></li>
-        <li><a href="/#projects">Projects</a></li>
-        <li><a href="/#experience">Experience</a></li>
-        <li>
-          <button class="theme-toggle" aria-label="Toggle theme">
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
-        </li>
+    <nav class="nav" aria-label="Sections">
+      <a href="/">&larr; back to the notebook</a>
+      <a href="/#projects">projects</a>
+      <a href="/#experience">experience</a>
+    </nav>
+
+    <section class="entry entry--flow">
+      <div class="entry__head">
+        <span class="entry__num">Entry 04 · cont'd</span>
+        <h2>every note</h2>
+      </div>
+      <p class="entry__lede" id="feed-lede">Everything that's been stuck to the page: press, talks, podcasts and posts.</p>
+      <div class="kinds" id="feed-kinds" role="group" aria-label="Filter by kind"></div>
+      <div id="feed-years"></div>
+    </section>
+
+    <footer class="footer">
+      <ul class="socials">
+        <li><a href="https://www.linkedin.com/in/cole-clifford-bb5b19121/" target="_blank" rel="noopener">linkedin</a></li>
+        <li><a href="https://x.com/ColeClifford" target="_blank" rel="noopener">twitter</a></li>
+        <li><a href="https://github.com/ColeClifford" target="_blank" rel="noopener">github</a></li>
+        <li><a href="https://www.imdb.com/name/nm4317531/?ref_=fn_t_5" target="_blank" rel="noopener">imdb</a></li>
       </ul>
-    </div>
-  </nav>
-
-  <!-- Feed Page -->
-  <div class="container">
-    <div class="feed-page-header">
-      <h1>Feed</h1>
-      <p style="color: var(--text-secondary); margin-top: 8px;">Articles, posts, and updates.</p>
-    </div>
-
-    <div class="filter-bar" id="feed-filter-bar" style="margin-bottom: 32px;"></div>
-    <div id="feed-grid"></div>
+      <p>&copy; <span id="year">2026</span> Cole Clifford. Drawn by hand, more or less.</p>
+    </footer>
   </div>
 
-  <!-- Footer -->
-  <footer class="footer" style="margin-top: 80px;">
-    <div class="container">
-      <p>&copy; <span id="year"></span> Cole Clifford. Built with care.</p>
-    </div>
-  </footer>
-
-  <script src="../js/main.js"></script>
+  <script src="/js/data.js"></script>
+  <script src="/js/feed.js"></script>
 </body>
 </html>
