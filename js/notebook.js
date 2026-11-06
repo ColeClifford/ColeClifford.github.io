@@ -165,6 +165,7 @@
     medium: "Medium",
     betakit: "BetaKit",
     arxiv: "arXiv",
+    openreview: "OpenReview",
     project: "project page",
     app: "App Store",
   };

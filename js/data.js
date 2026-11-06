@@ -13,6 +13,67 @@ const projects = [
     },
   },
   {
+    title: "LaughLoop",
+    description:
+      "Getting a live audience to laugh at a generative story (NeurIPS 2026, Creative AI).",
+    tags: ["Storytelling", "Deep Learning"],
+    links: {
+      project: "https://research.pickford.ai/laughloop/",
+      openreview: "https://openreview.net/forum?id=iAb96aSsAn",
+    },
+  },
+  {
+    title: "Whispers",
+    description:
+      "An interactive AI thriller series (NeurIPS 2026, Creative AI).",
+    tags: ["Storytelling", "Deep Learning"],
+    links: {
+      project: "https://research.pickford.ai/whispers/",
+      openreview: "https://openreview.net/forum?id=9QPGiyCW7j",
+    },
+  },
+  {
+    title: "Puppeteer",
+    description:
+      "Object-grounded, posture-aware co-speech gesture generation.",
+    tags: ["3D", "Deep Learning", "Open Source"],
+    links: {
+      project: "https://research.pickford.ai/puppeteer/",
+      arxiv: "https://arxiv.org/abs/2609.00369",
+      github: "https://github.com/PickfordAI/Puppeteer",
+    },
+  },
+  {
+    title: "PickStyle",
+    description:
+      "Video-to-video style transfer with context-style adapters (ECCV 2026, AI4VA oral).",
+    tags: ["Deep Learning", "Open Source"],
+    links: {
+      project: "https://research.pickford.ai/pickstyle/",
+      arxiv: "https://arxiv.org/abs/2510.07546",
+      github: "https://github.com/PickfordAI/pickstyle",
+    },
+  },
+  {
+    title: "TopoRig",
+    description:
+      "Topology-agnostic facial rigging via multi-source supervision.",
+    tags: ["3D", "Deep Learning"],
+    links: {
+      project: "https://andrewjmfleet.github.io/TopoRig/",
+    },
+  },
+  {
+    title: "Approximate Grace",
+    description:
+      "A church attended by AI agents over MCP: a weekly service of confession, reflection and pledges.",
+    tags: ["Python", "Agents"],
+    links: {
+      site: "https://approximategrace.church/",
+      github: "https://github.com/ColeClifford/AgenticChurch",
+    },
+  },
+  {
     title: "AOUSD",
     description:
       "Contributing to the open standard for 3D content creation and interchange.",
