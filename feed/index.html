@@ -1,53 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Feed · Cole Clifford</title>
-  <meta name="description" content="Press, talks, podcasts and posts from Cole Clifford, stuck to a lab notebook page.">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Permanent+Marker&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/notebook.css">
-</head>
-<body>
-  <div class="sheet feedpage">
-    <header class="titleblock">
-      <div class="tb-cell tb-cell--wide"><span class="tb-label">Project</span><span class="tb-value">me (v10, still training)</span></div>
-      <div class="tb-cell"><span class="tb-label">Engineer</span><span class="tb-value">C. Clifford</span></div>
-      <div class="tb-cell"><span class="tb-label">Date</span><span class="tb-value" id="tb-date">27 Oct 2026</span></div>
-      <div class="tb-cell"><span class="tb-label">Sheet</span><span class="tb-value">appendix</span></div>
-    </header>
-
-    <nav class="nav" aria-label="Sections">
-      <a href="/">&larr; back to the notebook</a>
-      <a href="/#projects">projects</a>
-      <a href="/#experience">experience</a>
-    </nav>
-
-    <section class="entry entry--flow">
-      <div class="entry__head">
-        <span class="entry__num">Entry 04 · cont'd</span>
-        <h2>every note</h2>
+<!doctype html>
+<html lang="en" class="portfolio">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Feed · Cole Clifford</title>
+    <meta name="description" content="Press, talks, podcasts and writing from Cole Clifford." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/folio.css" />
+    <script defer src="/js/data.js"></script>
+    <script defer src="/js/feed.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap topline">
+        <a class="brand" href="/"
+          ><img width="36" height="36" src="/favicon.svg" alt="" />Cole Clifford</a
+        >
+        <nav class="menu" aria-label="Sections">
+          <a href="/#research">Research</a><a href="/#projects">Projects</a><a href="/#map">Map</a
+          ><a href="/#about">About</a><a href="/#experience">Experience</a
+          ><a href="/#feed" aria-current="page">Feed</a>
+        </nav>
       </div>
-      <p class="entry__lede" id="feed-lede">Everything that's been stuck to the page: press, talks, podcasts and posts.</p>
-      <div class="kinds" id="feed-kinds" role="group" aria-label="Filter by kind"></div>
-      <div id="feed-years"></div>
-    </section>
-
-    <footer class="footer">
-      <ul class="socials">
-        <li><a href="https://www.linkedin.com/in/cole-clifford-bb5b19121/" target="_blank" rel="noopener">linkedin</a></li>
-        <li><a href="https://x.com/ColeClifford" target="_blank" rel="noopener">twitter</a></li>
-        <li><a href="https://github.com/ColeClifford" target="_blank" rel="noopener">github</a></li>
-        <li><a href="https://www.imdb.com/name/nm4317531/?ref_=fn_t_5" target="_blank" rel="noopener">imdb</a></li>
-      </ul>
-      <p>&copy; <span id="year">2026</span> Cole Clifford. Drawn by hand, more or less.</p>
-    </footer>
-  </div>
-
-  <script src="/js/data.js"></script>
-  <script src="/js/feed.js"></script>
-</body>
+    </header>
+    <main class="wrap archive">
+      <h1>Feed archive</h1>
+      <div id="feed-kinds" role="group" aria-label="Filter by type"></div>
+      <div id="feed-years" aria-live="polite"></div>
+      <footer>
+        <button id="previous">Previous</button><span id="page-number" aria-live="polite"></span
+        ><button id="next">Next</button>
+      </footer>
+    </main>
+  </body>
 </html>

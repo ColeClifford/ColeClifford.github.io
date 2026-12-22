@@ -1,21 +1,32 @@
 // ===== Data =====
 // Edit these arrays to update your portfolio content.
 
+// Order sets the showcase sequence. The map starts with four works per group.
 const projects = [
   {
-    title: "Pickford",
+    title: "BackLoop",
+    group: "research",
+    topics: ["Planning"],
+    figure: {
+      name: "maze",
+      label: "Planning",
+      caption: "A path traced back from the goal",
+    },
     description:
-      "AI-powered storytelling platform exploring the future of interactive narratives.",
-    tags: ["Storytelling", "Deep Learning"],
+      "How do you solve a maze if you’ve only learned one move at a time? BackLoop works backward from the goal.",
+    tags: ["Deep Learning", "Open Source"],
     links: {
-      site: "https://pickford.ai/",
-      product: "https://crowd.pickford.ai/",
+      project: "https://coleclifford.github.io/BackLoop/",
+      paper: "https://coleclifford.github.io/BackLoop/backloop_paper.pdf",
+      github: "https://github.com/ColeClifford/BackLoop",
     },
   },
   {
     title: "LaughLoop",
-    description:
-      "Getting a live audience to laugh at a generative story (NeurIPS 2026, Creative AI).",
+    group: "research",
+    topics: ["Stories", "Interaction"],
+    figure: { name: "laugh", label: "Generative comedy", caption: "A laugh returns to the stage" },
+    description: "Getting a live audience to laugh at a generative story (NeurIPS 2026, Creative AI).",
     tags: ["Storytelling", "Deep Learning"],
     links: {
       project: "https://research.pickford.ai/laughloop/",
@@ -23,30 +34,34 @@ const projects = [
     },
   },
   {
-    title: "Whispers",
-    description:
-      "An interactive AI thriller series (NeurIPS 2026, Creative AI).",
-    tags: ["Storytelling", "Deep Learning"],
-    links: {
-      project: "https://research.pickford.ai/whispers/",
-      openreview: "https://openreview.net/forum?id=9QPGiyCW7j",
+    title: "OrthoSphere",
+    group: "research",
+    topics: ["Vision", "Embeddings"],
+    figure: {
+      name: "spheres",
+      label: "Multimodal learning",
+      caption: "The same three points under rotation",
     },
-  },
-  {
-    title: "Puppeteer",
     description:
-      "Object-grounded, posture-aware co-speech gesture generation.",
+      "OrthoSphere aligns images, sound, text and 3D shapes in one space. You can add a new modality without moving the others.",
     tags: ["3D", "Deep Learning", "Open Source"],
     links: {
-      project: "https://research.pickford.ai/puppeteer/",
-      arxiv: "https://arxiv.org/abs/2609.00369",
-      github: "https://github.com/PickfordAI/Puppeteer",
+      project: "https://coleclifford.github.io/OrthoSphere/",
+      paper: "https://coleclifford.github.io/OrthoSphere/orthosphere_paper.pdf",
+      github: "https://github.com/ColeClifford/OrthoSphere",
     },
   },
   {
     title: "PickStyle",
+    group: "research",
+    topics: ["Vision", "Motion"],
+    figure: {
+      name: "video",
+      label: "Video synthesis",
+      caption: "One horizon, three renderings",
+    },
     description:
-      "Video-to-video style transfer with context-style adapters (ECCV 2026, AI4VA oral).",
+      "PickStyle changes the visual style of a video while keeping the action consistent across frames. ECCV 2026, AI4VA oral.",
     tags: ["Deep Learning", "Open Source"],
     links: {
       project: "https://research.pickford.ai/pickstyle/",
@@ -56,70 +71,58 @@ const projects = [
   },
   {
     title: "TopoRig",
-    description:
-      "Topology-agnostic facial rigging via multi-source supervision.",
+    group: "research",
+    topics: ["Motion", "3D"],
+    figure: { name: "rig", label: "Facial animation", caption: "Landmarks on a facial mesh" },
+    description: "Topology-agnostic facial rigging via multi-source supervision.",
     tags: ["3D", "Deep Learning"],
     links: {
       project: "https://andrewjmfleet.github.io/TopoRig/",
     },
   },
   {
-    title: "Approximate Grace",
+    title: "Whispers",
+    group: "research",
+    topics: ["Stories", "Interaction"],
+    figure: {
+      name: "whispers",
+      label: "Interactive thriller",
+      caption: "A voice on the other side of the door",
+    },
+    description: "An interactive AI thriller series (NeurIPS 2026, Creative AI).",
+    tags: ["Storytelling", "Deep Learning"],
+    links: {
+      project: "https://research.pickford.ai/whispers/",
+      openreview: "https://openreview.net/forum?id=9QPGiyCW7j",
+    },
+  },
+  {
+    title: "Puppeteer",
+    group: "research",
+    topics: ["Motion"],
+    figure: {
+      name: "gesture",
+      label: "Character animation",
+      caption: "Seven poses along a single gesture",
+    },
     description:
-      "A church attended by AI agents over MCP: a weekly service of confession, reflection and pledges.",
-    tags: ["Python", "Agents"],
+      "How should a character gesture while speaking? Puppeteer takes posture and nearby objects into account.",
+    tags: ["3D", "Deep Learning", "Open Source"],
     links: {
-      site: "https://approximategrace.church/",
-      github: "https://github.com/ColeClifford/AgenticChurch",
-    },
-  },
-  {
-    title: "AOUSD",
-    description:
-      "Contributing to the open standard for 3D content creation and interchange.",
-    tags: ["3D", "Open Source"],
-    links: {
-      site: "https://aousd.org/",
-    },
-  },
-  {
-    title: "Director Style Sheets",
-    description: "A declarative language for directing AI-generated content.",
-    tags: ["Storytelling", "Open Source"],
-    links: {
-      slides:
-        "https://drive.google.com/file/d/1bnDxDqSc0RyWADfBRrLdVK5u3tQvlXV3/view",
-    },
-  },
-  {
-    title: "Atlas",
-    description: "Open-source ML experiment management and tracking platform.",
-    tags: ["Python", "Deep Learning", "Open Source"],
-    links: {
-      producthunt:
-        "https://www.producthunt.com/products/foundations-atlas?launch=foundations-atlas",
-      github: "https://github.com/dessa-oss/atlas",
-    },
-  },
-  {
-    title: "Orbit",
-    description: "ML model deployment and serving infrastructure.",
-    tags: ["Python", "Deep Learning"],
-    links: {},
-  },
-  {
-    title: "Space2Vec",
-    description: "Using CNNs to find Type Ia Supernovae for SETI.",
-    tags: ["Space", "Python", "Deep Learning"],
-    links: {
-      medium: "https://medium.com/dessa-news/space-2-vec-fd900f5566",
-      betakit:
-        "https://betakit.com/dessa-engineers-build-machine-learning-supernova-identification-system/",
-      github: "https://github.com/pippinlee/space2vec-ml-code",
+      project: "https://research.pickford.ai/puppeteer/",
+      arxiv: "https://arxiv.org/abs/2609.00369",
+      github: "https://github.com/PickfordAI/Puppeteer",
     },
   },
   {
     title: "Memcodes",
+    group: "research",
+    topics: ["Embeddings"],
+    figure: {
+      name: "codebook",
+      label: "Discrete embeddings",
+      caption: "Continuous inputs, discrete codes",
+    },
     description: "A novel approach to creating discrete embeddings.",
     tags: ["Python", "Deep Learning"],
     links: {
@@ -129,21 +132,120 @@ const projects = [
   },
   {
     title: "Pavlov",
-    description:
-      "A unique embedding technique for multi-model relational learning.",
+    group: "research",
+    topics: ["Embeddings"],
+    figure: {
+      name: "association",
+      label: "Multimodal learning",
+      caption: "Three signals, one association",
+    },
+    description: "An embedding technique for multimodal relational learning.",
     tags: ["Python", "Deep Learning"],
     links: {},
   },
   {
+    title: "Pickford",
+    group: "projects",
+    topics: ["Stories", "Interaction"],
+    figure: {
+      name: "story",
+      label: "Interactive film",
+      caption: "The audience steers the story",
+    },
+    description:
+      "At Pickford we make live shows and movies where the audience can change what happens next.",
+    tags: ["Storytelling", "Deep Learning"],
+    links: {
+      site: "https://pickford.ai/",
+      product: "https://crowd.pickford.ai/",
+    },
+  },
+  {
+    title: "Space2Vec",
+    group: "projects",
+    topics: ["Vision", "Astronomy"],
+    figure: {
+      name: "stars",
+      label: "Astronomy",
+      caption: "A new source in the second exposure",
+    },
+    description:
+      "We trained convolutional networks to spot Type Ia supernovae in telescope data for SETI.",
+    tags: ["Space", "Python", "Deep Learning"],
+    links: {
+      medium: "https://medium.com/dessa-news/space-2-vec-fd900f5566",
+      betakit:
+        "https://betakit.com/dessa-engineers-build-machine-learning-supernova-identification-system/",
+      github: "https://github.com/pippinlee/space2vec-ml-code",
+    },
+  },
+  {
+    title: "Approximate Grace",
+    group: "projects",
+    topics: ["Agents"],
+    figure: { name: "grace", label: "AI agents", caption: "A gathering under a rose window" },
+    description:
+      "A church attended by AI agents over MCP: a weekly service of confession, reflection and pledges.",
+    tags: ["Python", "Agents"],
+    links: {
+      site: "https://approximategrace.church/",
+      github: "https://github.com/ColeClifford/AgenticChurch",
+    },
+  },
+  {
+    title: "Atlas",
+    group: "projects",
+    topics: ["ML tools"],
+    figure: {
+      name: "traces",
+      label: "ML infrastructure",
+      caption: "Illustrative training curves",
+    },
+    description: "An open-source tool we built at Dessa to keep track of machine learning experiments.",
+    tags: ["Python", "Deep Learning", "Open Source"],
+    links: {
+      producthunt: "https://www.producthunt.com/products/foundations-atlas?launch=foundations-atlas",
+      github: "https://github.com/dessa-oss/atlas",
+    },
+  },
+  {
+    title: "Director Style Sheets",
+    group: "projects",
+    topics: ["Stories"],
+    figure: { name: "director", label: "Storytelling", caption: "One shot, three camera framings" },
+    description: "A declarative language for directing AI-generated content.",
+    tags: ["Storytelling", "Open Source"],
+    links: {
+      slides: "https://drive.google.com/file/d/1bnDxDqSc0RyWADfBRrLdVK5u3tQvlXV3/view",
+    },
+  },
+  {
     title: "Cards by Cole",
-    description: "A completely offline, device-to-device card game.",
+    group: "projects",
+    topics: ["Interaction"],
+    figure: { name: "cards", label: "iOS", caption: "Four aces" },
+    description:
+      "A deck of cards for nearby phones. Play a round of Euchre or War together, even without an internet connection.",
     tags: ["Swift", "iOS"],
     links: {
+      project: "/projects/cards-by-cole/",
       app: "https://apps.apple.com/ca/app/cards-by-cole/id6760673491",
     },
   },
   {
+    title: "Orbit",
+    group: "projects",
+    topics: ["ML tools"],
+    figure: { name: "orbit", label: "Model serving", caption: "One model, multiple endpoints" },
+    description: "ML model deployment and serving infrastructure.",
+    tags: ["Python", "Deep Learning"],
+    links: {},
+  },
+  {
     title: "Solon",
+    group: "projects",
+    topics: ["Interaction"],
+    figure: { name: "ballot", label: "Voting systems", caption: "A ballot joins the chain" },
     description: "A blockchain-based voting system.",
     tags: ["Python", "Blockchain", "Open Source"],
     links: {
@@ -151,7 +253,21 @@ const projects = [
     },
   },
   {
+    title: "AOUSD",
+    group: "projects",
+    topics: ["3D"],
+    figure: { name: "scene", label: "3D interchange", caption: "Layers of a shared scene" },
+    description: "Contributing to the open standard for 3D content creation and interchange.",
+    tags: ["3D", "Open Source"],
+    links: {
+      site: "https://aousd.org/",
+    },
+  },
+  {
     title: "SETI FDL",
+    group: "projects",
+    topics: ["Astronomy"],
+    figure: { name: "dish", label: "Astronomy", caption: "Listening to the sky" },
     description: "A research lab for SETI.",
     tags: ["Space", "Deep Learning"],
     links: {
@@ -165,21 +281,19 @@ const timeline = [
     date: "Mar 2024 — Present",
     role: "Co-Founder",
     org: "Pickford",
-    description: "Exploring the future of storytelling.",
+    description: "Building live shows and movies that respond to the audience.",
   },
   {
     date: "Feb 2020 — Mar 2024",
     role: "Senior Machine Learning Engineer",
     org: "Block",
-    description:
-      "Building risk models for fiat and crypto payments and the infrastructure to support them.",
+    description: "Built risk models for fiat and crypto payments and the infrastructure to run them.",
   },
   {
     date: "May 2016 — Feb 2020",
     role: "Machine Learning Engineer",
     org: "Dessa",
-    description:
-      "Building complex deeplearning infrastructure and models for a variety of use cases.",
+    description: "Built tools for training and deploying neural networks, including Atlas and Orbit.",
   },
   // Add more entries here
 ];
@@ -189,16 +303,14 @@ const feed = [
     type: "news",
     title: "SAG Framework for AI Voice Actor Casting",
     date: "2025-09-12",
-    description:
-      "Pickford partners with SAG-AFTRA on a framework for ethical AI voice actor casting.",
+    description: "Pickford partners with SAG-AFTRA on a framework for ethical AI voice actor casting.",
     url: "https://variety.com/2025/digital/news/sag-framework-pickford-ai-whispers-voice-actor-casting-1236515884/",
   },
   {
     type: "news",
     title: "Hollywood Tomorrow: AI Studios & Storytelling",
     date: "2025-08-07",
-    description:
-      "Featured in the LA Times on the future of AI-driven storytelling in Hollywood.",
+    description: "Featured in the LA Times on the future of AI-driven storytelling in Hollywood.",
     url: "https://www.latimes.com/entertainment-arts/movies/story/2025-08-07/hollywood-tomorrow-ai-studios-storytelling-luma-asteria",
   },
   {
@@ -213,32 +325,28 @@ const feed = [
     type: "news",
     title: "Variety: Bernie Su & Pickford AI's Whispers",
     date: "2025-05-14",
-    description:
-      "Variety covers the collaboration between Bernie Su and Pickford AI on Whispers.",
+    description: "Variety covers the collaboration between Bernie Su and Pickford AI on Whispers.",
     url: "https://variety.com/2025/digital/global/bernie-su-whispers-pickford-ai-1236397107/",
   },
   {
     type: "news",
     title: "Busan Film Festival Vision Section",
     date: "2025-04-19",
-    description:
-      "Pickford selected for Busan International Film Festival's innovation platform.",
+    description: "Pickford selected for Busan International Film Festival's innovation platform.",
     url: "https://variety.com/2025/film/news/busan-film-fest-vision-section-innovation-platform-1236492552/",
   },
   {
     type: "podcast",
     title: "Founders Quest: Building Pickford AI",
     date: "2025-02-20",
-    description:
-      "Podcast episode discussing the journey of building Pickford AI from the ground up.",
+    description: "Podcast episode discussing the journey of building Pickford AI from the ground up.",
     url: "https://foundersquest.podbean.com/e/ep-15-cole-clifford-pickford-ai/",
   },
   {
     type: "medium",
     title: "If You Scream at the TV, the TV Might Scream Back",
     date: "2025-01-24",
-    description:
-      "Exploring the future of interactive, responsive media experiences.",
+    description: "Exploring the future of interactive, responsive media experiences.",
     url: "https://medium.com/pickford-ai/if-you-scream-at-the-tv-the-tv-might-scream-back-0d515d20fa96",
   },
   {
@@ -280,16 +388,14 @@ const feed = [
     type: "talk",
     title: "Cash App: Production ML Pipelines with Prefect",
     date: "2022-11-10",
-    description:
-      "Talk on building production ML and data pipelines at Cash App using Prefect.",
+    description: "Talk on building production ML and data pipelines at Cash App using Prefect.",
     url: "https://www.eventbrite.com/e/cash-app-production-ml-and-data-pipelines-using-prefect-tickets-449491650627",
   },
   {
     type: "medium",
     title: "Applied Deep Learning at U of T",
     date: "2019-04-26",
-    description:
-      "Guest lecture introducing applied deep learning at the University of Toronto.",
+    description: "Guest lecture introducing applied deep learning at the University of Toronto.",
     url: "https://medium.com/dessa-news/introducing-applied-deep-learning-at-uoft-3c72ffd99e87",
   },
   {
@@ -303,16 +409,14 @@ const feed = [
     type: "medium",
     title: "Space 2 Vec",
     date: "2019-01-18",
-    description:
-      "Using deep learning to identify supernovae in astronomical data.",
+    description: "Using deep learning to identify supernovae in astronomical data.",
     url: "https://medium.com/dessa-news/space-2-vec-fd900f5566",
   },
   {
     type: "news",
     title: "Canada's AI Moment",
     date: "2017-11-17",
-    description:
-      "Financial Post op-ed on what Canada needs to do to secure its position in AI.",
+    description: "Financial Post op-ed on what Canada needs to do to secure its position in AI.",
     url: "https://financialpost.com/entrepreneur/lets-not-miss-our-chance-what-canada-needs-to-do-to-secure-its-ai-moment",
   },
   {
@@ -320,19 +424,21 @@ const feed = [
     title: "Reinventing Storytelling with Bing Gordon and Stephen Piron",
     date: "2025-12-16",
     description:
-      "A conversation on Pickford's new kind of storytelling between a verteren powerhouse, Bing, and Pickford's co-founder, Stephen.",
+      "A conversation on Pickford's new kind of storytelling between a veteran powerhouse, Bing, and Pickford's co-founder, Stephen.",
     url: "https://www.youtube.com/watch?v=kNMi_tTkka8",
   },
   {
     type: "news",
-    title:
-      "Hollywood’s Real AI Future May Have Little to Do with What’s on the Big Screen",
+    title: "Hollywood’s Real AI Future May Have Little to Do with What’s on the Big Screen",
     date: "2026-02-01",
-    description:
-      "A panel discussion on the future of AI in Hollywood at IndieWire Studio.",
+    description: "A panel discussion on the future of AI in Hollywood at IndieWire Studio.",
     url: "https://www.indiewire.com/news/events/can-ai-solve-hollywood-biggest-problems-sundance-panel-1235177211/",
   },
 ];
 
 // Sort feed by date descending
 feed.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+function workHash(work) {
+  return "#" + work.group + "/" + work.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}

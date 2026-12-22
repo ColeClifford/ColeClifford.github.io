@@ -1,82 +1,82 @@
-// Lab Notebook feed page: every item in /js/data.js `feed`, grouped by year, filterable by kind.
-(function () {
-  "use strict";
-
-  const today = new Date();
-  document.getElementById("tb-date").textContent = today.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-  document.getElementById("year").textContent = today.getFullYear();
-
-  const el = (tag, cls, text) => {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  };
-  const tilts = [-2.2, 1.6, -0.8, 2.4, -1.6, 0.9];
-  const years = document.getElementById("feed-years");
-  const kinds = document.getElementById("feed-kinds");
-
-  // Year groups, newest first (feed is already sorted by date)
-  const byYear = new Map();
-  feed.forEach((item) => {
-    const y = item.date.slice(0, 4);
-    if (!byYear.has(y)) byYear.set(y, []);
-    byYear.get(y).push(item);
-  });
-
-  byYear.forEach((items, y) => {
-    const group = el("section", "year");
-    group.dataset.year = y;
-    group.appendChild(el("h3", "year__label", y));
-    const notes = el("div", "notes");
-    items.forEach((item, i) => {
-      // Same note as the notebook's feed entry: one colour per kind, the whole note is the link
-      const note = el("article", "sticky note");
-      note.style.setProperty("--tilt", `${tilts[i % tilts.length]}deg`);
-      note.dataset.kind = item.type;
-      const meta = el("div", "note__meta");
-      meta.append(
-        el("span", null, item.type),
-        el("span", null, new Date(item.date + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }))
+(() => {
+  function entry(item, full) {
+    const link = document.createElement("a");
+    link.className = "entry";
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    const date = new Date(item.date + "T00:00:00").toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+    link.innerHTML = `<time class="meta" datetime="${item.date}">${date}</time><div class="title"><h3>${item.title}</h3>${full ? `<p>${item.description}</p>` : ""}</div><span class="kind">${item.type}</span>`;
+    return link;
+  }
+  const recent = document.getElementById("recent");
+  if (recent) {
+    const compact = matchMedia("(max-height: 600px)");
+    function recentItems() {
+      recent.replaceChildren(
+        ...feed.slice(0, compact.matches ? 2 : 4).map((item) => entry(item, false)),
       );
-      const title = el("h3", "note__title");
-      const a = el("a", null, item.title);
-      a.href = item.url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      title.appendChild(a);
-      const to = el("p", "note__to");
-      to.setAttribute("aria-hidden", "true");
-      to.append(el("span", null, `→ ${new URL(item.url).hostname.replace(/^www\./, "")}`), el("span", null, "↗"));
-      note.append(meta, title, el("p", null, item.description), to);
-      notes.appendChild(note);
-    });
-    group.appendChild(notes);
-    years.appendChild(group);
+    }
+    compact.addEventListener("change", recentItems);
+    recentItems();
+    return;
+  }
+  const archive = document.getElementById("feed-years");
+  const filters = document.getElementById("feed-kinds");
+  const types = ["all", ...new Set(feed.map((item) => item.type))];
+  const matches = (item, type) => type === "all" || item.type === type;
+  const previous = document.getElementById("previous");
+  const next = document.getElementById("next");
+  const counter = document.getElementById("page-number");
+  let selected = "all",
+    pages = [],
+    page = 0;
+  function render() {
+    archive.replaceChildren(...pages[page]);
+    counter.textContent = `${page + 1} / ${pages.length}`;
+    previous.disabled = page === 0;
+    next.disabled = page === pages.length - 1;
+  }
+  function show(type) {
+    if (selected !== type) page = 0;
+    selected = type;
+    for (const b of filters.children) b.setAttribute("aria-pressed", String(b.dataset.type === type));
+    const nodes = feed.filter((item) => matches(item, type)).map((item) => entry(item, true));
+    archive.replaceChildren(...nodes);
+    const available = archive.clientHeight;
+    let used = 0;
+    pages = [[]];
+    for (const row of nodes) {
+      const height = row.getBoundingClientRect().height;
+      if (used > 0 && used + height > available) {
+        pages.push([]);
+        used = 0;
+      }
+      pages.at(-1).push(row);
+      used += height;
+    }
+    page = Math.min(page, pages.length - 1);
+    render();
+  }
+  previous.addEventListener("click", () => {
+    page--;
+    render();
   });
-
-  // Kind filter
-  const types = ["all", ...new Set(feed.map((f) => f.type))];
-  types.forEach((t) => {
-    const b = el("button", "kind", t === "all" ? `all (${feed.length})` : `${t} (${feed.filter((f) => f.type === t).length})`);
-    b.type = "button";
-    b.dataset.kind = t;
-    b.setAttribute("aria-pressed", String(t === "all"));
-    kinds.appendChild(b);
+  next.addEventListener("click", () => {
+    page++;
+    render();
   });
-  kinds.addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    const k = b.dataset.kind;
-    kinds.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    years.querySelectorAll(".year").forEach((g) => {
-      let shown = 0;
-      g.querySelectorAll(".note").forEach((n) => {
-        const on = k === "all" || n.dataset.kind === k;
-        n.hidden = !on;
-        if (on) shown++;
-      });
-      g.hidden = shown === 0;
-    });
+  new ResizeObserver(() => show(selected)).observe(archive);
+  types.forEach((type) => {
+    const button = document.createElement("button");
+    button.dataset.type = type;
+    button.textContent = `${type[0].toUpperCase() + type.slice(1)} (${feed.filter((item) => matches(item, type)).length})`;
+    button.addEventListener("click", () => show(type));
+    filters.append(button);
   });
+  show("all");
 })();

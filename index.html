@@ -1,243 +1,227 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cole Clifford</title>
-  <meta name="description" content="Cole Clifford's personal site: projects, experience, and more, sketched in an engineer's lab notebook.">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Permanent+Marker&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/notebook.css">
-</head>
-<body>
-
-  <!-- Shared hand-drawn filters -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-      <filter id="wob2" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="11" result="n"/>
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </defs>
-  </svg>
-
-  <!-- Masthead: title block and section links, pinned to the top of every screen -->
-  <header class="masthead" id="masthead">
-    <div class="masthead__inner">
-      <div class="titleblock">
-        <div class="tb-cell tb-cell--wide"><span class="tb-label">Project</span><span class="tb-value" id="tb-project">me (v10, still training)</span></div>
-        <div class="tb-cell"><span class="tb-label">Engineer</span><span class="tb-value">C. Clifford</span></div>
-        <div class="tb-cell"><span class="tb-label">Date</span><span class="tb-value" id="tb-date">27 Oct 2026</span></div>
-        <div class="tb-cell"><span class="tb-label">Sheet</span><span class="tb-value" id="tb-sheet">1 / 5</span></div>
+<!doctype html>
+<html lang="en" class="portfolio">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cole Clifford — Machine learning & interactive storytelling</title>
+    <meta
+      name="description"
+      content="Technical co-founder of Pickford. Research on planning, multimodal learning and animation, plus projects in interactive storytelling and machine learning."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/folio.css" />
+    <script defer src="/js/data.js"></script>
+    <script defer src="/js/illustrations.js"></script>
+    <script defer src="/js/folio.js"></script>
+    <script defer src="/js/network.js"></script>
+    <script defer src="/js/feed.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#about">Skip to biography</a>
+    <header class="mast">
+      <div class="wrap topline">
+        <a class="brand" href="#research"
+          ><img width="36" height="36" src="/favicon.svg" alt="" />Cole Clifford</a
+        >
+        <nav class="menu" aria-label="Sections">
+          <a href="#research">Research</a><a href="#projects">Projects</a><a href="#map">Map</a
+          ><a href="#about">About</a><a href="#experience">Experience</a><a href="#feed">Feed</a>
+        </nav>
       </div>
-      <nav class="nav" aria-label="Sections">
-        <a href="#about">about</a>
-        <a href="#projects">projects</a>
-        <a href="#experience">experience</a>
-        <a href="#feed">feed</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="sheet">
-
-    <!-- Cover -->
-    <div class="cover" id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <svg class="coffee" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-        <g filter="url(#wob)">
-          <circle cx="100" cy="100" r="78" fill="none" stroke="#9a7148" stroke-width="9" opacity=".18"/>
-          <circle cx="100" cy="100" r="70" fill="none" stroke="#9a7148" stroke-width="2" opacity=".14"/>
-          <path d="M168 60 C182 70 186 84 184 94" fill="none" stroke="#9a7148" stroke-width="5" opacity=".16"/>
-        </g>
-      </svg>
-
-      <div class="hero__text">
-        <h1 class="hero__name">Cole Clifford</h1>
-        <ul class="socials">
-          <li><a href="https://www.linkedin.com/in/cole-clifford-bb5b19121/" target="_blank" rel="noopener">linkedin</a></li>
-          <li><a href="https://x.com/ColeClifford" target="_blank" rel="noopener">twitter</a></li>
-          <li><a href="https://github.com/ColeClifford" target="_blank" rel="noopener">github</a></li>
-          <li><a href="https://www.imdb.com/name/nm4317531/?ref_=fn_t_5" target="_blank" rel="noopener">imdb</a></li>
-        </ul>
-      </div>
-
-      <figure class="photo">
-        <span class="tape" aria-hidden="true"></span>
-        <img src="/images/headshot.JPG" alt="Cole Clifford">
-        <figcaption>fig 0. the engineer, in his natural habitat</figcaption>
-      </figure>
-    </section>
-    </div>
-
-    <!-- About -->
-    <section id="about" class="entry">
-      <div class="entry__head">
-        <span class="entry__num">Entry 01</span>
-        <h2>about</h2>
-      </div>
-      <div class="entry__body about">
-        <p>
-          I've spent a decade putting <mark>neural networks into production</mark>. From finance to astronomy to entertainment, I love building
-          complex systems with real usage. I've run meetups, guest lectured at prestigious institutions, and advised on projects for SETI.
-        </p>
-        <p>
-          Having spent time at startups and big companies, I'm happiest surrounded by people who like to build cool things.
-        </p>
-      </div>
-      <div class="doodles" id="doodles" aria-hidden="true">
-        <figure class="doodle" style="--i:0">
-          <svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g filter="url(#wob2)">
-            <rect class="dl-fill" x="85" y="20" width="10" height="16"/>
-            <path class="dl" pathLength="1" d="M12 10 V78 H112"/>
-            <path class="dl" pathLength="1" d="M31 50 V70 M26 52 H36 V64 H26 Z M47 40 V60 M42 44 H52 V56 H42 Z M63 44 V62 M58 48 H68 V58 H58 Z M79 28 V50 M74 32 H84 V46 H74 Z M90 14 V42"/>
-            <path class="dl" pathLength="1" d="M85 20 H95 V36 H85 Z"/>
-            <path class="dl" pathLength="1" d="M18 72 C40 62 62 52 100 18 M91 17 H101 V27"/>
-          </g></svg>
-        </figure>
-        <figure class="doodle" style="--i:1">
-          <svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g filter="url(#wob2)">
-            <circle class="dl-fill" cx="60" cy="46" r="17"/>
-            <path class="dl" pathLength="1" d="M60 29 A17 17 0 1 1 59.9 29"/>
-            <path class="dl" pathLength="1" d="M24 58 C30 64 92 44 96 34 C100 26 82 26 66 31 M54 61 C38 66 22 66 24 58"/>
-            <path class="dl" pathLength="1" d="M18 12 V24 M12 18 H24 M100 10 V20 M95 15 H105 M98 66 V76 M93 71 H103 M14 74 V80 M11 77 H17"/>
-          </g></svg>
-        </figure>
-        <figure class="doodle" style="--i:2">
-          <svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g filter="url(#wob2)">
-            <path class="dl-fill" d="M27 46 L93 28 L95 36 L29 54 Z"/>
-            <path class="dl" pathLength="1" d="M26 50 H96 V82 H26 Z"/>
-            <path class="dl" pathLength="1" d="M26 50 L27 46 L93 28 L95 36 L29 54"/>
-            <path class="dl" pathLength="1" d="M40 42 L46 48 M56 38 L62 44 M72 34 L78 40 M86 30 L90 36 M26 62 H96"/>
-          </g>
-          <text class="dl-text" x="34" y="76">SC 1 · TK 3</text></svg>
-        </figure>
-        <figure class="doodle" style="--i:3">
-          <svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g filter="url(#wob2)">
-            <rect class="dl-fill" x="22" y="40" width="44" height="5"/>
-            <path class="dl" pathLength="1" d="M12 10 H82 V56 H12 Z M24 56 L18 82 M70 56 L76 82"/>
-            <path class="dl" pathLength="1" d="M102 26 A7 7 0 1 1 101.9 26 M102 40 V64 M102 64 L94 82 M102 64 L110 82 M102 46 L84 34"/>
-          </g>
-          <text class="dl-text" x="22" y="37">∇L = 0</text></svg>
-        </figure>
-        <figure class="doodle" style="--i:4">
-          <svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g filter="url(#wob2)">
-            <path class="dl-fill" d="M52 42 H108 V66 H96 L100 76 L86 66 H52 Z"/>
-            <path class="dl" pathLength="1" d="M10 12 H66 V38 H30 L20 48 L22 38 H10 Z"/>
-            <path class="dl" pathLength="1" d="M52 42 H108 V66 H96 L100 76 L86 66 H52 Z"/>
-          </g>
-          <text class="dl-text" x="18" y="30">so… ML?</text>
-          <text class="dl-text" x="62" y="58">in prod!</text></svg>
-        </figure>
-        <figure class="doodle" style="--i:5">
-          <svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g filter="url(#wob2)">
-            <ellipse class="dl-fill" cx="50" cy="46" rx="30" ry="11" transform="rotate(-35 50 46)"/>
-            <path class="dl" pathLength="1" d="M75 29 A30 11 -35 1 1 74.9 29"/>
-            <path class="dl" pathLength="1" d="M50 46 L68 20 M50 56 L40 80 M50 56 L62 80 M32 80 H72"/>
-            <path class="dl" pathLength="1" d="M76 16 Q82 12 86 18 M80 8 Q90 2 96 14 M84 0 Q98 -6 106 10"/>
-          </g></svg>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Projects: the net -->
-    <section id="projects" class="entry">
-      <div class="entry__head">
-        <span class="entry__num">Entry 02</span>
-        <h2>projects</h2>
-      </div>
-      <p class="entry__lede">Every project, wired to what it's about. Point at a category to fire it, or click to pin it. Point at a project to run it backwards.</p>
-
-      <div class="net-layout">
-        <div class="net-wrap">
-          <div class="net-axis" aria-hidden="true">
-            <span>input: what it's about</span>
-            <span>output: what I built</span>
+    </header>
+    <main class="wrap">
+      <h1 class="sr">Cole Clifford — Research and projects</h1>
+      <section class="spread feature" id="research" aria-label="Research">
+        <div class="story">
+          <div class="copy" aria-live="polite">
+            <div class="eyebrow">Research</div>
+            <h2>BackLoop</h2>
+            <p>
+              How do you solve a maze if you’ve only learned one move at a time? BackLoop works backward
+              from the goal.
+            </p>
+            <div class="links"><a href="https://coleclifford.github.io/BackLoop/">Explore</a></div>
           </div>
-          <div class="net" id="net">
-            <svg class="net__svg" id="net-svg" aria-hidden="true" focusable="false">
-              <g class="edges-mesh" id="edges-mesh" filter="url(#wob)"></g>
-              <g class="edges-hl" id="edges-hl" filter="url(#wob)"></g>
-              <g class="edges-ink" id="edges-ink" filter="url(#wob)"></g>
-              <g class="hidden-nodes" id="hidden-nodes" filter="url(#wob)"></g>
-            </svg>
-            <div class="net__col net__col--tags" id="net-tags" role="group" aria-label="Categories"></div>
-            <div class="net__gap" aria-hidden="true"></div>
-            <div class="net__col net__col--projects" id="net-projects" role="group" aria-label="Projects"></div>
-          </div>
-          <div class="net-foot">
-            <p class="readout" id="net-readout" aria-live="polite"></p>
-            <button type="button" class="clear" id="net-clear" hidden>clear &times;</button>
-          </div>
-          <p class="fig-caption" id="net-caption"></p>
+          <figure class="plate">
+            <div class="art"></div>
+            <figcaption></figcaption>
+          </figure>
         </div>
-
-        <aside class="sticky sticky--detail" id="project-detail" aria-live="polite"></aside>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience" class="entry">
-      <div class="entry__head">
-        <span class="entry__num">Entry 03</span>
-        <h2>experience</h2>
-      </div>
-      <p class="entry__lede">Revision history. Each rev supersedes the last.</p>
-      <div class="revs-scroll">
-        <table class="revs">
-          <thead>
-            <tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Change</th><th scope="col">Description</th></tr>
-          </thead>
-          <tbody id="revs-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Feed -->
-    <section id="feed" class="entry">
-      <div class="entry__head">
-        <span class="entry__num">Entry 04</span>
-        <h2>feed</h2>
-      </div>
-      <p class="entry__lede">Stuck to the edge of the page: press, talks and posts. Each colour is a kind of note.</p>
-      <ul class="legend" id="feed-legend" aria-label="Note colours"></ul>
-      <div class="notes" id="feed-notes"></div>
-      <a class="more" href="/feed/">every note &rarr;</a>
-    </section>
-
-    <footer class="footer">
-      <ul class="socials">
-        <li><a href="https://www.linkedin.com/in/cole-clifford-bb5b19121/" target="_blank" rel="noopener">linkedin</a></li>
-        <li><a href="https://x.com/ColeClifford" target="_blank" rel="noopener">twitter</a></li>
-        <li><a href="https://github.com/ColeClifford" target="_blank" rel="noopener">github</a></li>
-        <li><a href="https://www.imdb.com/name/nm4317531/?ref_=fn_t_5" target="_blank" rel="noopener">imdb</a></li>
-      </ul>
-      <p>&copy; <span id="year">2026</span> Cole Clifford. Drawn by hand, more or less.</p>
-    </footer>
-  </div>
-
-  <!-- Shown while the page is being pulled toward the next entry -->
-  <div class="pull-tab" id="pull-tab" hidden aria-hidden="true">
-    <span class="pull-tab__arrow">&darr;</span>
-    <span class="pull-tab__text">
-      <span class="pull-tab__num">Entry 01</span>
-      <span class="pull-tab__name">about</span>
-    </span>
-    <span class="pull-tab__hint">keep pulling</span>
-    <svg class="pull-tab__meter" viewBox="0 0 200 12" preserveAspectRatio="none">
-      <path class="pull-tab__track" d="M4 7 C50 3 120 10 196 6"/>
-      <path class="pull-tab__line" pathLength="1" d="M4 7 C50 3 120 10 196 6"/>
-    </svg>
-  </div>
-
-  <script src="/js/data.js"></script>
-  <script src="/js/notebook.js"></script>
-</body>
+        <div class="strip">
+          <nav class="choices"></nav>
+          <div class="pager">
+            <button class="gallery-toggle" aria-expanded="false">
+              <svg
+                viewBox="0 0 20 20"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z" /></svg
+              ><span></span>
+            </button>
+            <div class="steps">
+              <button data-step="-1" aria-label="Previous work">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="m12 4-6 6 6 6" />
+                </svg>
+              </button>
+              <span class="position"></span>
+              <button data-step="1" aria-label="Next work">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="m8 4 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section hidden class="spread feature" id="projects" aria-label="Projects">
+        <div class="story">
+          <div class="copy" aria-live="polite">
+            <div class="eyebrow">Projects</div>
+            <h2>Pickford</h2>
+            <p>
+              At Pickford we make live shows and movies where the audience can change what happens next.
+            </p>
+            <div class="links"><a href="https://pickford.ai/">Explore</a></div>
+          </div>
+          <figure class="plate">
+            <div class="art"></div>
+            <figcaption></figcaption>
+          </figure>
+        </div>
+        <div class="strip">
+          <nav class="choices"></nav>
+          <div class="pager">
+            <button class="gallery-toggle" aria-expanded="false">
+              <svg
+                viewBox="0 0 20 20"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z" /></svg
+              ><span></span>
+            </button>
+            <div class="steps">
+              <button data-step="-1" aria-label="Previous work">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="m12 4-6 6 6 6" />
+                </svg>
+              </button>
+              <span class="position"></span>
+              <button data-step="1" aria-label="Next work">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="m8 4 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section hidden class="spread" id="map" aria-labelledby="map-title">
+        <div class="overview">
+          <h2 id="map-title">Shared learning network</h2>
+          <div class="switcher" role="group" aria-label="Filter outputs">
+            <button data-mode="all" aria-pressed="true">All</button
+            ><button data-mode="research" aria-pressed="false">Research</button
+            ><button data-mode="projects" aria-pressed="false">Projects</button>
+          </div>
+        </div>
+        <div class="diagram">
+          <div class="topics" role="group" aria-label="Topics"></div>
+          <div class="wires" aria-hidden="true"></div>
+          <div class="heads"></div>
+        </div>
+        <div class="readout" aria-live="polite"></div>
+      </section>
+      <section hidden class="spread" id="about" aria-label="About">
+        <div class="bio">
+          <div>
+            <div class="eyebrow">About</div>
+            <h2>Cole Clifford</h2>
+            <p>
+              I’m the technical co-founder of <a href="https://pickford.ai/">Pickford</a>. We build live
+              shows and movies that change as the audience participates.
+            </p>
+            <p>
+              I’ve spent a decade putting neural networks into production, from payment risk at Block to
+              spotting supernovae with SETI. I’ve also run meetups and guest lectured on applied deep
+              learning.
+            </p>
+            <p>I’m happiest around people who like to build cool things.</p>
+            <div class="links">
+              <a href="https://github.com/ColeClifford">GitHub</a
+              ><a href="https://www.linkedin.com/in/cole-clifford-bb5b19121/">LinkedIn</a
+              ><a href="https://x.com/ColeClifford">X</a
+              ><a href="https://www.imdb.com/name/nm4317531/">IMDb</a>
+            </div>
+          </div>
+          <figure>
+            <img src="/images/headshot.JPG" alt="Cole Clifford" loading="lazy" />
+            <figcaption>The engineer in his natural habitat</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section hidden class="spread" id="experience" aria-labelledby="history">
+        <h2 id="history">Experience</h2>
+        <div id="roles"></div>
+      </section>
+      <section hidden class="spread" id="feed" aria-labelledby="latest">
+        <div class="overview">
+          <h2 id="latest">Feed</h2>
+          <a class="show-all" href="/feed/">Full archive</a>
+        </div>
+        <div id="recent"></div>
+        <footer>
+          <div class="links">
+            <a href="https://github.com/ColeClifford">GitHub</a
+            ><a href="https://www.linkedin.com/in/cole-clifford-bb5b19121/">LinkedIn</a
+            ><a href="https://x.com/ColeClifford">X</a
+            ><a href="https://www.imdb.com/name/nm4317531/">IMDb</a>
+          </div>
+          <span>Cole Clifford</span>
+        </footer>
+      </section>
+    </main>
+  </body>
 </html>
