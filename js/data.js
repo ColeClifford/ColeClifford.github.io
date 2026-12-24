@@ -16,8 +16,8 @@ const projects = [
       "How do you solve a maze if you’ve only learned one move at a time? BackLoop works backward from the goal.",
     tags: ["Deep Learning", "Open Source"],
     links: {
-      project: "https://coleclifford.github.io/BackLoop/",
-      paper: "https://coleclifford.github.io/BackLoop/backloop_paper.pdf",
+      project: "https://coleclifford.cc/BackLoop/",
+      paper: "https://coleclifford.cc/BackLoop/backloop_paper.pdf",
       github: "https://github.com/ColeClifford/BackLoop",
     },
   },
@@ -46,8 +46,8 @@ const projects = [
       "OrthoSphere aligns images, sound, text and 3D shapes in one space. You can add a new modality without moving the others.",
     tags: ["3D", "Deep Learning", "Open Source"],
     links: {
-      project: "https://coleclifford.github.io/OrthoSphere/",
-      paper: "https://coleclifford.github.io/OrthoSphere/orthosphere_paper.pdf",
+      project: "https://coleclifford.cc/OrthoSphere/",
+      paper: "https://coleclifford.cc/OrthoSphere/orthosphere_paper.pdf",
       github: "https://github.com/ColeClifford/OrthoSphere",
     },
   },

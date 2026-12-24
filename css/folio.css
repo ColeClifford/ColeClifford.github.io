@@ -379,6 +379,7 @@ figcaption {
   gap: 4px;
 }
 .steps button {
+  touch-action: manipulation;
   width: 32px;
   height: 40px;
   justify-content: center;
