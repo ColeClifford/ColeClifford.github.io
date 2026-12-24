@@ -1,33 +1,10 @@
-// All content comes from the local portfolio data.
-function workLinks(work) {
-  const labels = {
-    site: "Website",
-    product: "Product",
-    slides: "Slides",
-    producthunt: "Product Hunt",
-    github: "GitHub",
-    medium: "Article",
-    betakit: "BetaKit",
-    arxiv: "arXiv",
-    openreview: "OpenReview",
-    project: work.group === "research" ? "Project page" : "Overview",
-    paper: "Paper",
-    app: "App Store",
-  };
-  return Object.entries(work.links)
-    .map(
-      ([key, url]) =>
-        `<a href="${url}" ${url.startsWith("https:") ? 'target="_blank" rel="noopener"' : ""}>${labels[key] || key}</a>`,
-    )
-    .join("");
-}
-
 (() => {
   const number = (i) => String(i + 1).padStart(2, "0");
   const showcases = new Map();
   for (const section of document.querySelectorAll(".feature")) {
     const works = projects.filter((item) => item.group === section.id);
     const story = section.querySelector(".story");
+    const articles = story.querySelectorAll(".copy article");
     const choices = section.querySelector(".choices");
     const toggle = section.querySelector(".gallery-toggle");
     const position = section.querySelector(".position");
@@ -55,13 +32,7 @@ function workLinks(work) {
       gallery(false);
       buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(j === current)));
       position.textContent = `${number(current)} / ${number(works.length - 1)}`;
-      story.querySelector(".eyebrow").textContent = item.figure.label;
-      const title = story.querySelector("h2");
-      title.textContent = item.title;
-      title.classList.toggle("long", item.title.length > 9);
-      title.classList.toggle("wide", item.title.length > 14);
-      story.querySelector("p").textContent = item.description;
-      story.querySelector(".links").innerHTML = workLinks(item);
+      articles.forEach((article, j) => { article.hidden = j !== current; });
       story.querySelector(".art").innerHTML = illustration(item.figure.name);
       story.querySelector("figcaption").innerHTML =
         `<span>Fig. ${number(current)}</span> ${item.figure.caption}`;
@@ -124,13 +95,6 @@ function workLinks(work) {
       show(index < 0 ? current : index, false);
     });
   }
-  document.getElementById("roles").innerHTML = timeline
-    .map(
-      (job) =>
-        `<article class="job"><span class="meta">${job.date}</span><div><h3>${job.org}</h3><small>${job.role}</small></div><p>${job.description}</p></article>`,
-    )
-    .join("");
-
   const links = Array.from(document.querySelectorAll(".menu a"));
   const sections = links.map((link) => document.querySelector(link.hash));
   function route() {
@@ -145,7 +109,6 @@ function workLinks(work) {
       else links[i].removeAttribute("aria-current");
     });
     showcases.get(sections[index])?.();
-    document.title = links[index].textContent + " · Cole Clifford";
   }
   // Selecting the current section again closes its gallery even without a hash change.
   document.querySelector(".mast").addEventListener("click", (event) => {
@@ -153,4 +116,5 @@ function workLinks(work) {
   });
   window.addEventListener("hashchange", route);
   route();
+  document.documentElement.classList.add("ready");
 })();

@@ -1,0 +1,19 @@
+# Cole Clifford
+
+> Technical co-founder of Pickford. Cole Clifford works on machine learning, interactive storytelling, neural planning and multimodal learning.
+
+## Research
+
+- [BackLoop](https://coleclifford.cc/BackLoop/): Continuous planning learned from one-step transitions. Includes a working maze builder, benchmark comparisons and citation.
+- [BackLoop paper](https://coleclifford.cc/BackLoop/backloop_paper.pdf): Cole Clifford, 2026 preprint.
+- [BackLoop code](https://github.com/ColeClifford/BackLoop): Implementation, experiments and instructions for reproducing results.
+- [OrthoSphere](https://coleclifford.cc/OrthoSphere/): Aligning image, audio, text and 3D embeddings with rotations and projections. Includes a 3D demonstration, benchmarks and citation.
+- [OrthoSphere paper](https://coleclifford.cc/OrthoSphere/orthosphere_paper.pdf): Cole Clifford, 2026 preprint.
+- [OrthoSphere code](https://github.com/ColeClifford/OrthoSphere): Implementation, experiments and instructions for reproducing results.
+
+## Portfolio
+
+- [Cole Clifford](https://coleclifford.cc/): Research, projects, biography, experience and public profiles.
+- [Press, talks and writing](https://coleclifford.cc/feed/): Dated links to external sources.
+- [Pickford](https://pickford.ai/): Live shows and movies that respond to the audience.
+- [Cards by Cole](https://coleclifford.cc/projects/cards-by-cole/): Local multiplayer card games for iPhone.

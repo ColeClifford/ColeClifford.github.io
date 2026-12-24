@@ -147,6 +147,13 @@ footer {
   bottom: 5px;
   border-bottom: 1.5px solid;
 }
+/* Keep the first paint stable until the gallery selects its initial entry. */
+@media (scripting: enabled) {
+  .portfolio:not(.ready) .spread:not(#research),
+  .portfolio:not(.ready) .copy article + article {
+    display: none;
+  }
+}
 [hidden] {
   display: none !important;
 }
@@ -498,7 +505,7 @@ figcaption {
   grid-template-columns: 16% 1fr 11%;
   padding: clamp(17px, 2.5vh, 36px) 0;
 }
-.entry h3 {
+.entry :is(h2, h3) {
   font-size: clamp(21px, 2.25vw, 32px);
   line-height: 1.16;
   letter-spacing: -0.03em;
@@ -879,8 +886,7 @@ footer {
     gap: 4px 18px;
     font-size: 14px;
   }
-  .plate figcaption,
-  .bio figcaption {
+  .plate figcaption {
     display: none;
   }
   .story h2,
@@ -1095,7 +1101,7 @@ footer {
 #feed .entry {
   padding: clamp(10px, 2.1dvh, 26px) 0;
 }
-#feed .entry h3 {
+#feed .entry :is(h2, h3) {
   font-size: clamp(18px, min(3.6dvh, 2.5vw), 32px);
 }
 .job {
@@ -1304,7 +1310,7 @@ footer {
   #map {
     --hit: clamp(30px, 5.3dvh, 54px);
   }
-  .entry h3 {
+  .entry :is(h2, h3) {
     font-size: clamp(17px, 2.6dvh, 24px);
   }
   #feed-kinds {
@@ -1370,7 +1376,7 @@ footer {
     padding: 1.3dvh 0;
     gap: 4px;
   }
-  #feed .entry h3 {
+  #feed .entry :is(h2, h3) {
     font-size: 16px;
   }
   .bio p {
@@ -1477,8 +1483,7 @@ footer {
     width: 100%;
     max-width: 70dvh;
   }
-  .plate figcaption,
-  .bio figcaption {
+  .plate figcaption {
     display: none;
   }
   .gallery .strip {
@@ -1597,8 +1602,8 @@ footer {
     grid-column: auto;
     grid-row: auto;
   }
-  #feed .entry h3,
-  .archive .entry h3 {
+  #feed .entry :is(h2, h3),
+  .archive .entry :is(h2, h3) {
     font-size: 16px;
   }
   footer,

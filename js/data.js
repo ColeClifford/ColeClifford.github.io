@@ -1,5 +1,5 @@
 // ===== Data =====
-// Edit these arrays to update your portfolio content.
+// After editing the arrays, run node _scripts/render.cjs to refresh the static pages.
 
 // Order sets the showcase sequence. The map starts with four works per group.
 const projects = [
@@ -441,4 +441,31 @@ feed.sort((a, b) => new Date(b.date) - new Date(a.date));
 
 function workHash(work) {
   return "#" + work.group + "/" + work.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+
+function workLinks(work) {
+  const labels = {
+    site: "Website",
+    product: "Product",
+    slides: "Slides",
+    producthunt: "Product Hunt",
+    github: "GitHub",
+    medium: "Article",
+    betakit: "BetaKit",
+    arxiv: "arXiv",
+    openreview: "OpenReview",
+    project: work.group === "research" ? "Project page" : "Overview",
+    paper: "Paper",
+    app: "App Store",
+  };
+  return Object.entries(work.links)
+    .map(
+      ([key, url]) =>
+        `<a href="${url.replaceAll("&", "&amp;").replaceAll('"', "&quot;")}" ${url.startsWith("https:") ? 'target="_blank" rel="noopener"' : ""}>${labels[key] || key}</a>`,
+    )
+    .join("");
+}
+
+if (typeof module !== "undefined") {
+  module.exports = { projects, timeline, feed, workLinks, workHash };
 }

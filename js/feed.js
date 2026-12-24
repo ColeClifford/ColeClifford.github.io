@@ -1,5 +1,5 @@
 (() => {
-  function entry(item, full) {
+  function entry(item) {
     const link = document.createElement("a");
     link.className = "entry";
     link.href = item.url;
@@ -10,22 +10,21 @@
       month: "short",
       year: "numeric",
     });
-    link.innerHTML = `<time class="meta" datetime="${item.date}">${date}</time><div class="title"><h3>${item.title}</h3>${full ? `<p>${item.description}</p>` : ""}</div><span class="kind">${item.type}</span>`;
+    link.innerHTML = `<time class="meta" datetime="${item.date}">${date}</time><div class="title"><h3>${item.title}</h3></div><span class="kind">${item.type}</span>`;
     return link;
   }
   const recent = document.getElementById("recent");
   if (recent) {
     const compact = matchMedia("(max-height: 600px)");
     function recentItems() {
-      recent.replaceChildren(
-        ...feed.slice(0, compact.matches ? 2 : 4).map((item) => entry(item, false)),
-      );
+      recent.replaceChildren(...feed.slice(0, compact.matches ? 2 : 4).map(entry));
     }
     compact.addEventListener("change", recentItems);
     recentItems();
     return;
   }
   const archive = document.getElementById("feed-years");
+  const entries = Array.from(archive.children);
   const filters = document.getElementById("feed-kinds");
   const types = ["all", ...new Set(feed.map((item) => item.type))];
   const matches = (item, type) => type === "all" || item.type === type;
@@ -36,7 +35,8 @@
     pages = [],
     page = 0;
   function render() {
-    archive.replaceChildren(...pages[page]);
+    const visible = new Set(pages[page]);
+    entries.forEach(row => { row.hidden = !visible.has(row); });
     counter.textContent = `${page + 1} / ${pages.length}`;
     previous.disabled = page === 0;
     next.disabled = page === pages.length - 1;
@@ -45,8 +45,10 @@
     if (selected !== type) page = 0;
     selected = type;
     for (const b of filters.children) b.setAttribute("aria-pressed", String(b.dataset.type === type));
-    const nodes = feed.filter((item) => matches(item, type)).map((item) => entry(item, true));
-    archive.replaceChildren(...nodes);
+    const nodes = entries.filter((row, i) => {
+      row.hidden = !matches(feed[i], type);
+      return !row.hidden;
+    });
     const available = archive.clientHeight;
     let used = 0;
     pages = [[]];

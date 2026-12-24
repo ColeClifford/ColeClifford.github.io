@@ -3,14 +3,109 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cole Clifford — Machine learning & interactive storytelling</title>
-    <meta
-      name="description"
-      content="Technical co-founder of Pickford. Research on planning, multimodal learning and animation, plus projects in interactive storytelling and machine learning."
-    />
+    <title>Cole Clifford — Machine Learning Research &amp; Interactive Storytelling</title>
+    <meta name="description" content="Cole Clifford is the technical co-founder of Pickford. Explore his machine learning research, including BackLoop and OrthoSphere, and interactive film projects." />
+    <meta name="author" content="Cole Clifford" />
     <link rel="canonical" href="https://coleclifford.cc/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cole Clifford" />
+    <meta property="og:title" content="Cole Clifford — Machine Learning Research &amp; Interactive Storytelling" />
+    <meta property="og:description" content="Cole Clifford is the technical co-founder of Pickford. Explore his machine learning research, including BackLoop and OrthoSphere, and interactive film projects." />
+    <meta property="og:url" content="https://coleclifford.cc/" />
+    <meta property="og:image" content="https://coleclifford.cc/images/headshot.JPG" />
+    <meta property="og:image:width" content="1622" />
+    <meta property="og:image:height" content="1622" />
+    <meta property="og:image:alt" content="Cole Clifford" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Cole Clifford — Machine Learning Research &amp; Interactive Storytelling" />
+    <meta name="twitter:description" content="Cole Clifford is the technical co-founder of Pickford. Explore his machine learning research, including BackLoop and OrthoSphere, and interactive film projects." />
+    <meta name="twitter:image" content="https://coleclifford.cc/images/headshot.JPG" />
+    <meta name="twitter:image:alt" content="Cole Clifford" />
+    <meta name="twitter:creator" content="@ColeClifford" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@id": "https://coleclifford.cc/#website",
+            "@type": "WebSite",
+            "name": "Cole Clifford",
+            "url": "https://coleclifford.cc/",
+            "publisher": {
+              "@id": "https://coleclifford.cc/#person"
+            },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://coleclifford.cc/#profile",
+            "url": "https://coleclifford.cc/",
+            "name": "Cole Clifford — Machine learning research and projects",
+            "isPartOf": {
+              "@id": "https://coleclifford.cc/#website"
+            },
+            "mainEntity": {
+              "@id": "https://coleclifford.cc/#person"
+            },
+            "inLanguage": "en",
+            "mentions": [
+              {
+                "@id": "https://coleclifford.cc/BackLoop/#paper"
+              },
+              {
+                "@id": "https://coleclifford.cc/OrthoSphere/#paper"
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://coleclifford.cc/#person",
+            "name": "Cole Clifford",
+            "url": "https://coleclifford.cc/",
+            "image": "https://coleclifford.cc/images/headshot.JPG",
+            "jobTitle": "Technical co-founder",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Pickford",
+              "url": "https://pickford.ai/"
+            },
+            "sameAs": [
+              "https://github.com/ColeClifford",
+              "https://www.linkedin.com/in/cole-clifford-bb5b19121/",
+              "https://x.com/ColeClifford",
+              "https://www.imdb.com/name/nm4317531/"
+            ],
+            "knowsAbout": [
+              "Machine learning",
+              "Interactive storytelling",
+              "Neural planning",
+              "Multimodal learning"
+            ]
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://coleclifford.cc/BackLoop/#paper",
+            "url": "https://coleclifford.cc/BackLoop/",
+            "name": "BackLoop",
+            "author": {
+              "@id": "https://coleclifford.cc/#person"
+            }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://coleclifford.cc/OrthoSphere/#paper",
+            "url": "https://coleclifford.cc/OrthoSphere/",
+            "name": "OrthoSphere",
+            "author": {
+              "@id": "https://coleclifford.cc/#person"
+            }
+          }
+        ]
+      }
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/css/folio.css" />
+    <noscript><link rel="stylesheet" href="/css/reading.css" /></noscript>
     <script defer src="/js/data.js"></script>
     <script defer src="/js/illustrations.js"></script>
     <script defer src="/js/folio.js"></script>
@@ -35,13 +130,62 @@
       <section class="spread feature" id="research" aria-label="Research">
         <div class="story">
           <div class="copy" aria-live="polite">
-            <div class="eyebrow">Research</div>
-            <h2>BackLoop</h2>
-            <p>
-              How do you solve a maze if you’ve only learned one move at a time? BackLoop works backward
-              from the goal.
-            </p>
-            <div class="links"><a href="https://coleclifford.cc/BackLoop/">Explore</a></div>
+            <!-- render:research -->
+            <article id="research/backloop">
+              <div class="eyebrow">Planning</div>
+              <h2>BackLoop</h2>
+              <p>How do you solve a maze if you’ve only learned one move at a time? BackLoop works backward from the goal.</p>
+              <div class="links"><a href="https://coleclifford.cc/BackLoop/" target="_blank" rel="noopener">Project page</a><a href="https://coleclifford.cc/BackLoop/backloop_paper.pdf" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ColeClifford/BackLoop" target="_blank" rel="noopener">GitHub</a></div>
+            </article>
+            <article id="research/laughloop">
+              <div class="eyebrow">Generative comedy</div>
+              <h2>LaughLoop</h2>
+              <p>Getting a live audience to laugh at a generative story (NeurIPS 2026, Creative AI).</p>
+              <div class="links"><a href="https://research.pickford.ai/laughloop/" target="_blank" rel="noopener">Project page</a><a href="https://openreview.net/forum?id=iAb96aSsAn" target="_blank" rel="noopener">OpenReview</a></div>
+            </article>
+            <article id="research/orthosphere">
+              <div class="eyebrow">Multimodal learning</div>
+              <h2 class="long">OrthoSphere</h2>
+              <p>OrthoSphere aligns images, sound, text and 3D shapes in one space. You can add a new modality without moving the others.</p>
+              <div class="links"><a href="https://coleclifford.cc/OrthoSphere/" target="_blank" rel="noopener">Project page</a><a href="https://coleclifford.cc/OrthoSphere/orthosphere_paper.pdf" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ColeClifford/OrthoSphere" target="_blank" rel="noopener">GitHub</a></div>
+            </article>
+            <article id="research/pickstyle">
+              <div class="eyebrow">Video synthesis</div>
+              <h2>PickStyle</h2>
+              <p>PickStyle changes the visual style of a video while keeping the action consistent across frames. ECCV 2026, AI4VA oral.</p>
+              <div class="links"><a href="https://research.pickford.ai/pickstyle/" target="_blank" rel="noopener">Project page</a><a href="https://arxiv.org/abs/2510.07546" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/PickfordAI/pickstyle" target="_blank" rel="noopener">GitHub</a></div>
+            </article>
+            <article id="research/toporig">
+              <div class="eyebrow">Facial animation</div>
+              <h2>TopoRig</h2>
+              <p>Topology-agnostic facial rigging via multi-source supervision.</p>
+              <div class="links"><a href="https://andrewjmfleet.github.io/TopoRig/" target="_blank" rel="noopener">Project page</a></div>
+            </article>
+            <article id="research/whispers">
+              <div class="eyebrow">Interactive thriller</div>
+              <h2>Whispers</h2>
+              <p>An interactive AI thriller series (NeurIPS 2026, Creative AI).</p>
+              <div class="links"><a href="https://research.pickford.ai/whispers/" target="_blank" rel="noopener">Project page</a><a href="https://openreview.net/forum?id=9QPGiyCW7j" target="_blank" rel="noopener">OpenReview</a></div>
+            </article>
+            <article id="research/puppeteer">
+              <div class="eyebrow">Character animation</div>
+              <h2>Puppeteer</h2>
+              <p>How should a character gesture while speaking? Puppeteer takes posture and nearby objects into account.</p>
+              <div class="links"><a href="https://research.pickford.ai/puppeteer/" target="_blank" rel="noopener">Project page</a><a href="https://arxiv.org/abs/2609.00369" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/PickfordAI/Puppeteer" target="_blank" rel="noopener">GitHub</a></div>
+            </article>
+            <article id="research/memcodes">
+              <div class="eyebrow">Discrete embeddings</div>
+              <h2>Memcodes</h2>
+              <p>A novel approach to creating discrete embeddings.</p>
+              <div class="links"><a href="https://arxiv.org/abs/2106.04283" target="_blank" rel="noopener">arXiv</a><a href="https://next-week-tonight.github.io/NWT/" target="_blank" rel="noopener">Project page</a></div>
+            </article>
+            <article id="research/pavlov">
+              <div class="eyebrow">Multimodal learning</div>
+              <h2>Pavlov</h2>
+              <p>An embedding technique for multimodal relational learning.</p>
+              <div class="links"></div>
+            </article>
+            <!-- /render:research -->
           </div>
           <figure class="plate">
             <div class="art"></div>
@@ -96,15 +240,71 @@
           </div>
         </div>
       </section>
-      <section hidden class="spread feature" id="projects" aria-label="Projects">
+      <section class="spread feature" id="projects" aria-label="Projects">
         <div class="story">
           <div class="copy" aria-live="polite">
-            <div class="eyebrow">Projects</div>
-            <h2>Pickford</h2>
-            <p>
-              At Pickford we make live shows and movies where the audience can change what happens next.
-            </p>
-            <div class="links"><a href="https://pickford.ai/">Explore</a></div>
+            <!-- render:projects -->
+            <article id="projects/pickford">
+              <div class="eyebrow">Interactive film</div>
+              <h2>Pickford</h2>
+              <p>At Pickford we make live shows and movies where the audience can change what happens next.</p>
+              <div class="links"><a href="https://pickford.ai/" target="_blank" rel="noopener">Website</a><a href="https://crowd.pickford.ai/" target="_blank" rel="noopener">Product</a></div>
+            </article>
+            <article id="projects/space2vec">
+              <div class="eyebrow">Astronomy</div>
+              <h2>Space2Vec</h2>
+              <p>We trained convolutional networks to spot Type Ia supernovae in telescope data for SETI.</p>
+              <div class="links"><a href="https://medium.com/dessa-news/space-2-vec-fd900f5566" target="_blank" rel="noopener">Article</a><a href="https://betakit.com/dessa-engineers-build-machine-learning-supernova-identification-system/" target="_blank" rel="noopener">BetaKit</a><a href="https://github.com/pippinlee/space2vec-ml-code" target="_blank" rel="noopener">GitHub</a></div>
+            </article>
+            <article id="projects/approximate-grace">
+              <div class="eyebrow">AI agents</div>
+              <h2 class="long wide">Approximate Grace</h2>
+              <p>A church attended by AI agents over MCP: a weekly service of confession, reflection and pledges.</p>
+              <div class="links"><a href="https://approximategrace.church/" target="_blank" rel="noopener">Website</a><a href="https://github.com/ColeClifford/AgenticChurch" target="_blank" rel="noopener">GitHub</a></div>
+            </article>
+            <article id="projects/atlas">
+              <div class="eyebrow">ML infrastructure</div>
+              <h2>Atlas</h2>
+              <p>An open-source tool we built at Dessa to keep track of machine learning experiments.</p>
+              <div class="links"><a href="https://www.producthunt.com/products/foundations-atlas?launch=foundations-atlas" target="_blank" rel="noopener">Product Hunt</a><a href="https://github.com/dessa-oss/atlas" target="_blank" rel="noopener">GitHub</a></div>
+            </article>
+            <article id="projects/director-style-sheets">
+              <div class="eyebrow">Storytelling</div>
+              <h2 class="long wide">Director Style Sheets</h2>
+              <p>A declarative language for directing AI-generated content.</p>
+              <div class="links"><a href="https://drive.google.com/file/d/1bnDxDqSc0RyWADfBRrLdVK5u3tQvlXV3/view" target="_blank" rel="noopener">Slides</a></div>
+            </article>
+            <article id="projects/cards-by-cole">
+              <div class="eyebrow">iOS</div>
+              <h2 class="long">Cards by Cole</h2>
+              <p>A deck of cards for nearby phones. Play a round of Euchre or War together, even without an internet connection.</p>
+              <div class="links"><a href="/projects/cards-by-cole/" >Overview</a><a href="https://apps.apple.com/ca/app/cards-by-cole/id6760673491" target="_blank" rel="noopener">App Store</a></div>
+            </article>
+            <article id="projects/orbit">
+              <div class="eyebrow">Model serving</div>
+              <h2>Orbit</h2>
+              <p>ML model deployment and serving infrastructure.</p>
+              <div class="links"></div>
+            </article>
+            <article id="projects/solon">
+              <div class="eyebrow">Voting systems</div>
+              <h2>Solon</h2>
+              <p>A blockchain-based voting system.</p>
+              <div class="links"><a href="https://github.com/ColeClifford/Solon/tree/mvp" target="_blank" rel="noopener">GitHub</a></div>
+            </article>
+            <article id="projects/aousd">
+              <div class="eyebrow">3D interchange</div>
+              <h2>AOUSD</h2>
+              <p>Contributing to the open standard for 3D content creation and interchange.</p>
+              <div class="links"><a href="https://aousd.org/" target="_blank" rel="noopener">Website</a></div>
+            </article>
+            <article id="projects/seti-fdl">
+              <div class="eyebrow">Astronomy</div>
+              <h2>SETI FDL</h2>
+              <p>A research lab for SETI.</p>
+              <div class="links"><a href="https://fdl.ai/" target="_blank" rel="noopener">Website</a></div>
+            </article>
+            <!-- /render:projects -->
           </div>
           <figure class="plate">
             <div class="art"></div>
@@ -175,7 +375,7 @@
         </div>
         <div class="readout" aria-live="polite"></div>
       </section>
-      <section hidden class="spread" id="about" aria-label="About">
+      <section class="spread" id="about" aria-label="About">
         <div class="bio">
           <div>
             <div class="eyebrow">About</div>
@@ -199,15 +399,32 @@
           </div>
           <figure>
             <img src="/images/headshot.JPG" alt="Cole Clifford" loading="lazy" />
-            <figcaption>The engineer in his natural habitat</figcaption>
           </figure>
         </div>
       </section>
-      <section hidden class="spread" id="experience" aria-labelledby="history">
+      <section class="spread" id="experience" aria-labelledby="history">
         <h2 id="history">Experience</h2>
-        <div id="roles"></div>
+        <div id="roles">
+          <!-- render:roles -->
+          <article class="job">
+            <span class="meta">Mar 2024 — Present</span>
+            <div><h3>Pickford</h3><small>Co-Founder</small></div>
+            <p>Building live shows and movies that respond to the audience.</p>
+          </article>
+          <article class="job">
+            <span class="meta">Feb 2020 — Mar 2024</span>
+            <div><h3>Block</h3><small>Senior Machine Learning Engineer</small></div>
+            <p>Built risk models for fiat and crypto payments and the infrastructure to run them.</p>
+          </article>
+          <article class="job">
+            <span class="meta">May 2016 — Feb 2020</span>
+            <div><h3>Dessa</h3><small>Machine Learning Engineer</small></div>
+            <p>Built tools for training and deploying neural networks, including Atlas and Orbit.</p>
+          </article>
+          <!-- /render:roles -->
+        </div>
       </section>
-      <section hidden class="spread" id="feed" aria-labelledby="latest">
+      <section class="spread" id="feed" aria-labelledby="latest">
         <div class="overview">
           <h2 id="latest">Feed</h2>
           <a class="show-all" href="/feed/">Full archive</a>

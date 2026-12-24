@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://coleclifford.cc/sitemap.xml

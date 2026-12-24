@@ -1,0 +1,28 @@
+/* Reading layout when scripts are disabled. Every entry and outgoing link is usable. */
+html.portfolio, .portfolio body, .portfolio main {
+  display: block;
+  height: auto;
+  overflow: visible;
+  overscroll-behavior: auto;
+}
+html { scroll-padding-top: calc(var(--bar) + 1rem); }
+.portfolio main { max-width: 760px; }
+.spread, .story, .bio, .archive .entry, .job {
+  display: block;
+  height: auto;
+  padding: 1rem 0;
+}
+.strip, .plate, #map, .menu a[href$="#map"], .archive footer, #feed-kinds, .bio figure {
+  display: none;
+}
+.copy article { padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+.story .copy h2, .story .copy h2.wide, .bio h2 {
+  font-size: clamp(32px, 6vw, 48px);
+  line-height: 1.12;
+  margin: .5rem 0;
+}
+.story .copy p, .bio p { min-height: 0; max-width: 55ch; font-size: 20px; }
+.story .copy .links { margin-top: .5rem; }
+#feed, #experience { padding: 2rem 0; }
+#feed-years { margin-top: 1.5rem; }
+.archive .entry p { display: block; }
